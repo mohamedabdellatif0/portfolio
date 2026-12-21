@@ -11,7 +11,7 @@ const projects = [
     visitUrl: 'https://flowlytics-907b4.web.app/',
     visitText: 'Live Demo',
     sourceUrl: 'https://github.com/mohamedabdellatif0/Depi-Project-Flowlytics.git',
-    image: '/src/assets/flowyltic.png'
+    image: '/public/Assets/projects/flowyltic.png'
   },
   {
     id: '02',
@@ -23,7 +23,7 @@ const projects = [
     visitUrl: 'https://mohamedabdellatif0.github.io/cake-dolce/',
     visitText: 'Live Demo',
     sourceUrl: 'https://github.com/mohamedabdellatif0/cake-dolce.git',
-    image: '/src/assets/cake-project.png'
+    image: '/public/Assets/projects/cake-project.png'
   },
   {
     id: '03',
@@ -34,7 +34,7 @@ const projects = [
     live: true,
     visitUrl: 'https://mohamedabdellatif0.github.io/Gadgetize/',
     sourceUrl: 'https://github.com/mohamedabdellatif0/Gadgetize.git',
-    image: '/src/assets/Gadgetize-project'
+    image: '/public/Assets/projects/Gadgetize-project.png'
   },
 ];
 
