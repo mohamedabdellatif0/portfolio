@@ -11,7 +11,7 @@ export default function Hero() {
     let isActive = true;
 
     if (el) {
-      const roles = ['Software Developer', 'React Frontend Developer', 'UI Designer', 'Freelancer'];
+      const roles = ['Software Developer', 'React Frontend Developer', 'Freelancer'];
       let roleIdx = 0, charIdx = 0, deleting = false;
       
       function tick() {
@@ -93,21 +93,20 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="hero-description reveal">
-            <span className="desktop-text">
-              I’m a Software Engineer who enjoys turning ideas into digital products. I build websites, mobile applications, and AI-powered solutions that solve real-world problems, focusing on simplicity, reliability, and great user experiences.
-            </span>
-            <span className="mobile-text">
-              I’m a software developer who enjoys turning ideas into useful products and building solutions that solve real-world problems
-            </span>
-          </p>
+     <p className="hero-description reveal notranslate" translate="no">
+  <span className="desktop-text">
+    I’m a Software Engineer who enjoys turning ideas into digital products. I build websites, mobile applications, and AI-powered solutions that solve real-world problems, focusing on simplicity, reliability, and great user experiences.
+  </span>
+  <span className="mobile-text">
+    I’m a software developer who enjoys turning ideas into useful products and building solutions that solve real-world problems.
+  </span>
+</p>
 
           <div className="hero-cta reveal">
             <a href="#projects" className="btn btn--primary magnetic">
               View My Work
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href="#contact" className="btn btn--ghost magnetic">Get In Touch</a>
+            <a href="https://drive.google.com/file/d/1BlC7HRWXpBJFZe86gcepmvWNZ2fvff_s/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn btn--ghost magnetic">Resume</a>
           </div>
 
           <div className="hero-signature reveal reveal-stagger">
@@ -128,8 +127,8 @@ export default function Hero() {
 
         <div className="hero-portrait reveal">
           <div className="hero-portrait__frame">
-            <img src="/src/assets/IMG-20261009-WA0009.jp" alt="Mohamed — portrait" />
-            <div className="hero-portrait__caption">— Mohamed · 2026 —</div>
+            <img src="/Assets/img/ProfilePics/mohamed-hero.jpeg" alt="Mohamed — portrait" />
+            <div className="hero-portrait__caption">— Mohamed · 2027 —</div>
           </div>
         </div>
       </section>

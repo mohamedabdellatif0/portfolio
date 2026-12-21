@@ -30,12 +30,10 @@ export default function About() {
 
           <div className="eyebrow" style={{ marginTop: '4px' }}>What I work with</div>
           <div className="about-tags">
-            <span className="about-tag"><span className="label">LANG</span>JavaScript</span>
-            <span className="about-tag"><span className="label">LANG</span>Python</span>
-            <span className="about-tag"><span className="label">LANG</span>Java</span>
+            <span className="about-tag"><span className="label">LANG</span>JavaScript . Python</span>
             <span className="about-tag"><span className="label">DB</span>SQLite · MySQL · Supabase</span>
             <span className="about-tag"><span className="label">FW</span>React · Flask · FastAPI</span>
-            <span className="about-tag"><span className="label">AI</span>OCR · Machine Learning</span>
+            {/* <span className="about-tag"><span className="label">AI</span>OCR · Machine Learning</span> */}
             <span className="about-tag"><span className="label">TOOLS</span>Git · VS Code · Figma</span>
           </div>
         </aside>

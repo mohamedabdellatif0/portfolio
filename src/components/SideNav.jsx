@@ -4,7 +4,7 @@ export default function SideNav() {
   return (
     <aside className="side-nav" aria-label="Primary navigation">
       <div className="side-nav__brand">M.</div>
-      <div className="side-nav__brand-mark">2026</div>
+      <div className="side-nav__brand-mark">2027</div>
 
       <ul className="side-nav__list">
         <li>
@@ -51,7 +51,7 @@ export default function SideNav() {
           </a>
         </li>
         <li>
-          <a href="https://drive.google.com/file/d/1x_mE_HEaX7-yoZ7VmFL6SNG7Pa_FBXsj/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="side-nav__link" aria-label="Resume">
+          <a href="https://drive.google.com/file/d/1BlC7HRWXpBJFZe86gcepmvWNZ2fvff_s/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="side-nav__link" aria-label="Resume">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
             <span className="side-nav__tooltip">Résumé</span>
           </a>

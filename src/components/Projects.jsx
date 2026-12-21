@@ -3,6 +3,18 @@ import React, { useState } from 'react';
 const projects = [
   {
     id: '01',
+    title: 'Flowlytics',
+    italicText: 'Task & Analytics Dashboard',
+    desc: 'Collaborative team task management and analytics web application built as the DEPI Round 5 React Front-End capstone project. Features authentication, project and task tracking, real-time messaging, analytics dashboards, Firebase backend integration, and live deployment on Firebase Hosting.',
+    stack: ['React', 'Vite', 'Firebase', 'JavaScript', 'CSS3'],
+    live: true,
+    visitUrl: 'https://flowlytics-907b4.web.app/',
+    visitText: 'Live Demo',
+    sourceUrl: 'https://github.com/mohamedabdellatif0/Depi-Project-Flowlytics.git',
+    image: '/src/assets/flowyltic.png'
+  },
+  {
+    id: '02',
     title: 'Dolce',
     italicText: 'Cake Website',
     desc: 'Responsive custom cake shop website featuring smooth CSS Flexbox/Grid layouts and animations, dynamic JavaScript flavor filtering and active navigation, version control with Git, and live deployment on GitHub Pages.',
@@ -14,7 +26,7 @@ const projects = [
     image: '/src/assets/cake-project.png'
   },
   {
-    id: '02',
+    id: '03',
     title: 'Gadgetize',
     italicText: 'E-Commerce Store',
     desc: 'Responsive online shopping store featuring a dynamic JavaScript shopping cart with real-time price updates, an interactive CSS Grid product catalog with smooth hover effects, Git version control, and live deployment on GitHub Pages.',
@@ -22,7 +34,7 @@ const projects = [
     live: true,
     visitUrl: 'https://mohamedabdellatif0.github.io/Gadgetize/',
     sourceUrl: 'https://github.com/mohamedabdellatif0/Gadgetize.git',
-    image: '/src/assets/Gadgetize-project.png'
+    image: '/src/assets/Gadgetize-project'
   },
 ];
 
@@ -76,11 +88,11 @@ export default function Projects() {
                 <div style={{ display: 'flex', gap: '12px' }}>
                   <a href={proj.visitUrl} target="_blank" rel="noopener noreferrer" className="proj-desktop-btn">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
-                    {proj.visitText ? `${proj.visitText} →` : 'Visit Project →'}
+                    {proj.visitText || 'Live Demo'}
                   </a>
                   {proj.sourceUrl !== '#' && <a href={proj.sourceUrl} target="_blank" rel="noopener noreferrer" className="proj-desktop-btn proj-desktop-btn--ghost">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                    Source →
+                    Source
                   </a>}
                 </div>
               </div>
@@ -107,13 +119,13 @@ export default function Projects() {
                 {(proj.mobileImage || proj.image) && <img src={proj.mobileImage || proj.image} alt={proj.title} className="proj-card__img" />}
                 <div className="proj-card__front-overlay">
                   <h3 className="proj-card__front-title">{proj.title} <i>{proj.italicText}</i></h3>
-                  <span className="proj-card__front-cta">TAP TO EXPLORE →</span>
+                  <span className="proj-card__front-cta">TAP TO EXPLORE</span>
                 </div>
                 {/* Glassy bottom bar with buttons */}
                 <div className="proj-card__bottom-bar" onClick={(e) => e.stopPropagation()}>
                   <a href={proj.visitUrl} target="_blank" rel="noopener noreferrer" className="proj-card__bar-btn">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
-                    {proj.visitText || 'Visit'}
+                    {proj.visitText || 'Live Demo'}
                   </a>
                   {proj.sourceUrl !== '#' && (
                     <>
@@ -142,8 +154,8 @@ export default function Projects() {
                     ))}
                   </ul>
                   <div className="proj-card__back-links">
-                    <a href={proj.visitUrl} target="_blank" rel="noopener noreferrer">{proj.visitText ? `${proj.visitText} →` : 'Visit Project →'}</a>
-                    {proj.sourceUrl !== '#' && <a href={proj.sourceUrl} target="_blank" rel="noopener noreferrer">Source →</a>}
+                    <a href={proj.visitUrl} target="_blank" rel="noopener noreferrer">{proj.visitText ? `${proj.visitText}` : 'Live Demo'}</a>
+                    {proj.sourceUrl !== '#' && <a href={proj.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a>}
                   </div>
                 </div>
               </div>

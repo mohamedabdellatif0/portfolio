@@ -26,7 +26,7 @@ export default function Experience() {
             <span className="timeline-period">Internship | 07/2025 - 12/2026</span>
           </div>
           <h3 className="timeline-org">Digital Egypt Pioneers Initiative (DEPI)</h3>
-          <div className="timeline-role">React Frontend Developer Team Leader</div>
+          <div className="timeline-role">React Frontend Developer (Team Leader)</div>
           <ul className="timeline-list">
             <li>Serving as a Team Leader for the React Front-End development track.</li>
             <li>Leading and coordinating tasks, repository collaborations, and multi-module architectural workflows.</li>
