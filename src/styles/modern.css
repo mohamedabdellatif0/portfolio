@@ -2078,7 +2078,7 @@ section {
 }
 
 /* --- DESKTOP: hide mobile carousel --- */
-@media (min-width: 769px) {
+@media (min-width: 901px) {
   .projects-mobile { display: none; }
   .projects-desktop { display: block; }
 
@@ -2166,4 +2166,124 @@ section {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+
+
+
+
+/* ── Pagination: موبايل وتابلت بس ── */
+.pager {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  background: rgba(22, 18, 14, 0.75);
+  border: 1px solid var(--c-border-bright);
+  border-radius: var(--r-pill);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.pager__page,
+.pager__arrow {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pager__page {
+  color: var(--c-cream-2);
+  background: rgba(244, 236, 224, 0.06);
+  border: 1px solid transparent;
+}
+.pager__page:hover {
+  color: var(--c-gold);
+  background: rgba(212, 165, 116, 0.14);
+  border-color: var(--c-border-bright);
+}
+.pager__page.is-active {
+  color: #0E0C0A;
+  background: linear-gradient(135deg, var(--c-gold-2), var(--c-gold));
+  box-shadow: 0 6px 18px rgba(212, 165, 116, 0.35);
+}
+.pager__arrow {
+  color: var(--c-warm);
+  background: transparent;
+  border: none;
+}
+.pager__arrow:hover:not(:disabled) { color: var(--c-gold); }
+.pager__arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+.pager__dots { padding: 0 4px; letter-spacing: 0.15em; color: var(--c-mute); }
+
+@media (max-width: 900px) {
+  .pager { display: flex; }
+  .proj-card { flex: 0 0 min(92vw, 560px); }
+}
+.pager__dots { min-width: 22px; padding: 0; text-align: center; }
+
+@media (max-width: 480px) {
+  .pager { gap: 4px; padding: 8px; }
+  .pager__page, .pager__arrow { width: 30px; height: 30px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .pager { gap: 3px; padding: 6px; }
+  .pager__page, .pager__arrow { width: 26px; height: 26px; font-size: 12px; }
+}
+
+
+
+
+
+/* أيقونة "اضغط هنا" في نص كارت المشروع */
+.proj-card__tap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--c-gold);
+  background: rgba(14, 12, 10, 0.55);
+  border: 1px solid var(--c-border-bright);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.proj-card__tap svg { width: 22px; height: 22px; }
+.proj-card__tap::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--c-gold);
+  opacity: 0;
+}
+
+/* لما تظهر: تتلاشى للداخل وتبدأ الحركة */
+.proj-card__tap.is-visible { opacity: 1; }
+.proj-card__tap.is-visible::after { animation: tap-pulse 2s ease-out infinite; }
+.proj-card__tap.is-visible svg { animation: tap-press 2s ease-in-out infinite; }
+
+@keyframes tap-pulse {
+  0%        { transform: scale(1);   opacity: 0.7; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes tap-press {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(2px) scale(0.92); }
 }

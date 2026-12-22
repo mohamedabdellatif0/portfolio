@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import Pagination from './Pagination';
 
 const projects = [
   {
@@ -11,7 +12,7 @@ const projects = [
     visitUrl: 'https://flowlytics-907b4.web.app/',
     visitText: 'Live Demo',
     sourceUrl: 'https://github.com/mohamedabdellatif0/Depi-Project-Flowlytics.git',
-    image: '/assets/projects/flowyltic.webp'
+    image: '/Assets/projects/flowyltic.webp'
   },
   {
     id: '02',
@@ -23,7 +24,7 @@ const projects = [
     visitUrl: 'https://mohamedabdellatif0.github.io/cake-dolce/',
     visitText: 'Live Demo',
     sourceUrl: 'https://github.com/mohamedabdellatif0/cake-dolce.git',
-    image: '/assets/projects/cake-project.webp'
+    image: '/Assets/projects/cake-project.webp'
   },
   {
     id: '03',
@@ -34,12 +35,77 @@ const projects = [
     live: true,
     visitUrl: 'https://mohamedabdellatif0.github.io/Gadgetize/',
     sourceUrl: 'https://github.com/mohamedabdellatif0/Gadgetize.git',
-    image: '/assets/projects/Gadgetize-project.webp'
+    image: '/Assets/projects/Gadgetize-project.webp'
   },
 ];
 
 export default function Projects() {
   const [flippedId, setFlippedId] = useState(null);
+  const [active, setActive] = useState(0); // رقم المشروع الظاهر (يبدأ من 0)
+  const trackRef = useRef(null);
+  const rafRef = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+    const [inView, setInView] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+
+  // هل قسم المشاريع ظاهر على الشاشة؟
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.5 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // الأيقونة تظهر 5 ثواني كل ما يتغير المشروع الظاهر أو يتقلب الكارت
+  useEffect(() => {
+    if (!inView) {
+      setShowHint(false);
+      return;
+    }
+    setShowHint(true);
+    const id = setTimeout(() => setShowHint(false), 2000);
+    return () => clearTimeout(id);
+  }, [inView, active, flippedId]);
+
+  const updateActive = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const t = track.getBoundingClientRect();
+    const mid = t.left + t.width / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    Array.from(track.children).forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+      const dist = Math.abs(r.left + r.width / 2 - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    setActive(best);
+  };
+
+  const onScroll = () => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(updateActive);
+  };
+
+  // بيسكرول بسلاسة للمشروع المطلوب
+  const goTo = (i) => {
+    const track = trackRef.current;
+    const card = track?.children[i];
+    if (!card) return;
+    const t = track.getBoundingClientRect();
+    const r = card.getBoundingClientRect();
+    const left = track.scrollLeft + (r.left - t.left) - (t.width - r.width) / 2;
+    track.scrollTo({ left, behavior: 'smooth' });
+    setFlippedId(null);
+  };
 
   return (
     <section id="projects" className="section-track">
@@ -105,9 +171,9 @@ export default function Projects() {
         })}
       </div>
 
-      {/* ── Mobile carousel ── */}
-      <div className="projects-mobile">
-        {projects.map((proj) => (
+      {/* ── Mobile + tablet carousel (سحب يمين وشمال) ── */}
+      <div className="projects-mobile" ref={trackRef} onScroll={onScroll}>
+        {projects.map((proj, i) => (
           <div
             key={proj.id}
             className={`proj-card ${flippedId === proj.id ? 'is-flipped' : ''}`}
@@ -119,7 +185,17 @@ export default function Projects() {
                 {(proj.mobileImage || proj.image) && <img src={proj.mobileImage || proj.image} alt={proj.title} className="proj-card__img" />}
                 <div className="proj-card__front-overlay">
                   <h3 className="proj-card__front-title">{proj.title} <i>{proj.italicText}</i></h3>
-                  <span className="proj-card__front-cta">TAP TO EXPLORE</span>
+                  <span
+                  className={`proj-card__tap ${showHint && i === active && flippedId !== proj.id ? 'is-visible' : ''}`}
+                  aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 14a8 8 0 0 1-8 8" />
+                  <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                  <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
+                  <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
+                  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                </span>
                 </div>
                 {/* Glassy bottom bar with buttons */}
                 <div className="proj-card__bottom-bar" onClick={(e) => e.stopPropagation()}>
@@ -163,6 +239,14 @@ export default function Projects() {
           </div>
         ))}
       </div>
+
+      {projects.length > 1 && (
+        <Pagination
+          page={active + 1}
+          totalPages={projects.length}
+          onChange={(p) => goTo(p - 1)}
+        />
+      )}
     </section>
   );
 }
