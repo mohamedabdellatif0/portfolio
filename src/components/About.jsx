@@ -3,7 +3,7 @@ import React from 'react';
 export default function About() {
   return (
     <section id="about" className="section-track">
-      <div className="eyebrow reveal">01 · The story so far</div>
+      <div className="eyebrow reveal">01 · About</div>
       <h2 className="section-title reveal">A curious mind, <em>always building.</em></h2>
 
       <div className="about-grid">

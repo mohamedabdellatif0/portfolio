@@ -4,42 +4,6 @@ import initHeroCanvas from '../utils/hero-canvas.js';
 export default function Hero() {
   useEffect(() => {
     initHeroCanvas();
-
-    const el = document.getElementById('typedText');
-    let rafId = null;
-    let timeoutId = null;
-    let isActive = true;
-
-    if (el) {
-      const roles = ['Software Developer', 'React Frontend Developer', 'Freelancer'];
-      let roleIdx = 0, charIdx = 0, deleting = false;
-      
-      function tick() {
-        if (!isActive) return;
-        const word = roles[roleIdx];
-        if (!deleting) {
-          el.textContent = word.slice(0, ++charIdx);
-          if (charIdx === word.length) { 
-            deleting = true; 
-            timeoutId = setTimeout(tick, 1800); 
-            return; 
-          }
-        } else {
-          el.textContent = word.slice(0, --charIdx);
-          if (charIdx === 0) { 
-            deleting = false; 
-            roleIdx = (roleIdx + 1) % roles.length; 
-          }
-        }
-        timeoutId = setTimeout(tick, deleting ? 35 : 95);
-      }
-      tick();
-    }
-
-    return () => {
-      isActive = false;
-      if (timeoutId) clearTimeout(timeoutId);
-    };
   }, []);
 
   return (
@@ -87,26 +51,33 @@ export default function Hero() {
           </h1>
 
           <div className="hero-deck-wrap">
-            <p className="hero-deck reveal">
-              I'm a <span className="typed" id="typedText">React Frontend Developer</span> &mdash;
-              building practical software and AI-powered solutions for real businesses.
-            </p>
+          <p className="hero-deck reveal notranslate" translate="no">
+            I'm a <span className="typed">Software Developer</span> &mdash;
+            building scalable web applications and modern digital experiences for real-world needs.
+          </p>
           </div>
 
-     <p className="hero-description reveal notranslate" translate="no">
-  <span className="desktop-text">
-    I’m a Software Engineer who enjoys turning ideas into digital products. I build websites, mobile applications, and AI-powered solutions that solve real-world problems, focusing on simplicity, reliability, and great user experiences.
-  </span>
-  <span className="mobile-text">
-    I’m a software developer who enjoys turning ideas into useful products and building solutions that solve real-world problems.
-  </span>
-</p>
+          <p className="hero-description reveal notranslate" translate="no">
+            <span className="desktop-text">
+              I’m a Software Engineer who enjoys turning ideas into digital products. I build websites, mobile applications, and AI-powered solutions that solve real-world problems, focusing on simplicity, reliability, and great user experiences.
+            </span>
+            <span className="mobile-text">
+              I’m a software developer who enjoys turning ideas into useful products and building solutions that solve real-world problems.
+            </span>
+          </p>
 
           <div className="hero-cta reveal">
             <a href="#projects" className="btn btn--primary magnetic">
               View My Work
             </a>
-            <a href="https://drive.google.com/file/d/1BlC7HRWXpBJFZe86gcepmvWNZ2fvff_s/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn btn--ghost magnetic">Resume</a>
+            <a
+              href="https://drive.google.com/file/d/1BlC7HRWXpBJFZe86gcepmvWNZ2fvff_s/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost magnetic"
+            >
+              Resume
+            </a>
           </div>
 
           <div className="hero-signature reveal reveal-stagger">
@@ -128,7 +99,7 @@ export default function Hero() {
         <div className="hero-portrait reveal">
           <div className="hero-portrait__frame">
             <img src="/Assets/img/ProfilePics/mohamed-hero.jpeg" alt="Mohamed — portrait" />
-            <div className="hero-portrait__caption">— Mohamed · 2027 —</div>
+            <div className="hero-portrait__caption">— Mohamed · 2026 —</div>
           </div>
         </div>
       </section>
