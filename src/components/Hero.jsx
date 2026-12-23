@@ -71,7 +71,7 @@ export default function Hero() {
               View My Work
             </a>
             <a
-              href="https://drive.google.com/file/d/1BlC7HRWXpBJFZe86gcepmvWNZ2fvff_s/view?usp=sharing"
+              href="https://drive.google.com/file/d/1BLDJHAyC0ivt56ZUlsjJsDanFeCWIEfT/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--ghost magnetic"
